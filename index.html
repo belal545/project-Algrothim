@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Sorting & Searching Mainframe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Algorithm Visualizer</h1> 
+
+        <div class="control-panel">
+            
+            <div class="actions-group">
+                <select id="algoSelect" class="select-menu" onchange="handleOperationChange()">
+                    <option value="selection">Selection Sort (الفرز بالاختيار)</option>
+                    <option value="linear_search">Linear Search (البحث الخطي) </option>
+                </select>
+            </div>
+             <div class="speed-control-group" style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+    <label for="speedSlider" style="color: var(--cyber-blue); font-size: 13px;">سرعة المحاكاة: </label>
+    <input type="range" id="speedSlider" min="100" max="1500" value="600" step="100" onchange="updateSpeed()" style="accent-color: var(--cyber-blue); cursor: pointer;">
+</div>
+            <div id="sortingSection" class="control-row">
+                <input type="text" id="customInput" class="cyber-input" placeholder="أدخل أرقاماً مفصولة بفاصلة (مثال: 45, 12, 89)...">
+                <button onclick="loadCustomArray()" class="btn btn-success">حقن البيانات</button>
+                <button onclick="startSorting()" class="btn">ابدأ الفرز ⚡</button>
+                <button onclick="generateNewArray()" class="btn btn-danger">مصفوفة عشوائية 🎲</button>
+            </div>
+
+            <div id="searchingSection" class="control-row hidden">
+                <input type="text" id="arrayInputForSearch" class="cyber-input" placeholder="أدخل المصفوفة أولاً (مثال: 10, 20, 30)...">
+                <button onclick="loadArrayForSearch()" class="btn btn-success">حقن المصفوفة</button>
+                <input type="number" id="targetInput" class="cyber-input-small" placeholder="ادخل الرقم">
+                <button onclick="startLinearSearch()" class="btn btn-search">ابدأ البحث </button>
+            </div>
+
+        </div>
+
+        <div id="array-container" class="array-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
